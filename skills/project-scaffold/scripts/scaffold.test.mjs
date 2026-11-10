@@ -19,7 +19,7 @@ function workspace(t) {
 }
 function checkLinks(plan) {
     for (const file of plan.files) {
-        assert.ok(!/\{\{(?:RULE_INDEX|MAIN_LINK|TREE|DESCRIPTION)\}\}/u.test(file.content));
+        assert.ok(!/\{\{(?:CORE_PRINCIPLES|RULE_INDEX|MAIN_LINK|TREE|DESCRIPTION)\}\}/u.test(file.content));
         for (const match of file.content.matchAll(/\]\(([^)]+)\)/gu)) {
             if (match[1].startsWith('https://'))
                 continue;
@@ -34,6 +34,11 @@ test('預覽不寫入；只生成待填規範與空目錄，重複執行全部�
     assert.equal(fs.existsSync(target), false);
     assert.equal(runPlan(plan, true).ok, true);
     assert.equal(plan.files.length, 5);
+    const master = fs.readFileSync(path.join(target, 'AGENTS.md'), 'utf8');
+    for (const heading of ['先思考，再實作', '保持簡單', '精準修改', '以可驗證成果驅動執行']) {
+        assert.ok(master.includes(heading), `Missing core principle: ${heading}`);
+    }
+    assert.equal((master.match(/^## [1-4]\. /gmu) ?? []).length, 4);
     assert.match(fs.readFileSync(path.join(target, '.agent-rules/tech-stack.md'), 'utf8'), /待專案確認/u);
     assert.deepEqual(fs.readdirSync(path.join(target, 'docs/tracking/devlog')), []);
     assert.deepEqual(fs.readdirSync(path.join(target, 'docs/tracking/handoff')), []);
@@ -96,8 +101,13 @@ test('保留 Agent 提供的英文與描述，不套用中文內容或要求語�
     const { target } = workspace(t);
     const main = fs.readFileSync(path.join(skill, 'assets/project-template/AGENTS.md'), 'utf8');
     const rule = fs.readFileSync(path.join(skill, 'assets/rule-template.md'), 'utf8');
+    const sourceRules = [...main.matchAll(/^- ([^:\r\n]+): .+$/gmu)].map(match => match[0]);
+    assert.equal(sourceRules.length, 4);
+    const [think, simple, focused, verify] = sourceRules.map(ruleText => `## ${ruleText.slice(2).split(':')[0]}\n\n${ruleText}`);
+    const content = main.replace(sourceRules.join('\n'), '{{CORE_PRINCIPLES}}');
     const choices = {
-        main: { name: 'INSTRUCTIONS.md', description: 'Project instructions', content: main },
+        main: { name: 'INSTRUCTIONS.md', description: 'Project instructions', content,
+            principles: { think, simple, focused, verify } },
         rulesRoot: 'rules', docsRoot: 'documentation',
         rules: [{ name: 'règles.md', description: 'Security and access requirements', content: rule }],
         directories: [{ path: 'research', description: 'Research and evidence' }],
@@ -107,6 +117,9 @@ test('保留 Agent 提供的英文與描述，不套用中文內容或要求語�
     assert.ok(plan.files.every(file => !/[\u4e00-\u9fff]/u.test(file.content)));
     assert.match(tree, /Research and evidence/u);
     assert.ok(plan.files[1].content.includes('Security and access requirements'));
+    for (const heading of ['Think before acting', 'Keep solutions simple', 'Make focused changes', 'Verify observable results']) {
+        assert.ok(plan.files[0].content.includes(`## ${heading}`));
+    }
     checkLinks(plan);
 });
 test('整份清單預檢衝突；既有內容不變，也不先寫入其他新檔', t => {
@@ -135,6 +148,22 @@ test('拒絕無效名稱、空白用途、重複項目、缺少關聯與舊版�
     ];
     for (const input of bad)
         assert.throws(() => preparePlan(target, input));
+    assert.equal(fs.existsSync(target), false);
+});
+test('拒絕主規範四項核心原則缺失、濃縮或重複標記', t => {
+    const { target } = workspace(t);
+    const cases = [
+        input => { input.main.content = input.main.content.replace('{{CORE_PRINCIPLES}}', '先做最小變更並驗證。'); },
+        input => { delete input.main.principles.think; },
+        input => { input.main.principles.simple = '保持簡單'; },
+        input => { input.main.principles.focused = '## 精準修改\n\n一段文字並非條列規則。'; },
+        input => { input.main.content += '\n{{CORE_PRINCIPLES}}'; },
+    ];
+    for (const modify of cases) {
+        const input = sample();
+        modify(input);
+        assert.throws(() => preparePlan(target, input));
+    }
     assert.equal(fs.existsSync(target), false);
 });
 test('路徑逸出、重複／正規化碰撞、檔案作父目錄與不明欄位均拒絕', t => {

@@ -95,7 +95,7 @@ Add or remove directories and documents, change their names or locations, and up
 
 ## What it creates
 
-- One master instruction file: AGENTS.md, CLAUDE.md or a custom Markdown filename.
+- One master instruction file: AGENTS.md, CLAUDE.md or a custom Markdown filename, with four distinct core principles: think before acting, keep solutions simple, make focused changes, and verify observable results.
 - Selected subordinate rule templates with purposes, scopes and sections to complete later.
 - Selected empty documentation directories and an accurate structure description when selected.
 
@@ -116,3 +116,5 @@ File behavior has been tested on Windows. macOS, Linux and the quality of every 
 ## Distribution
 
 The self-contained Skill is in [`skills/project-scaffold/`](skills/project-scaffold/). Source TypeScript, compiled scripts, templates and supporting references are kept together.
+
+See the [Changelog](CHANGELOG.md) for changes recorded by date.

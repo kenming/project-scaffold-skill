@@ -48,9 +48,9 @@ project-root/
 
 ## 3. 確認後生成
 
-參考 [主規範結構](assets/project-template/AGENTS.md)、[細則範例](assets/project-template/.agent-rules/) 與 [通用細則模板](assets/rule-template.md)，以使用者語言整理必要模板，不照抄不相符的英文。
+參考 [主規範結構](assets/project-template/AGENTS.md)、[細則範例](assets/project-template/.agent-rules/) 與 [通用細則模板](assets/rule-template.md)，以使用者語言整理必要模板，不照抄不相符的英文。**主規範的四項核心原則必須逐項完整保留，不得合併、濃縮或省略**：先思考再實作、保持簡單、精準修改、驗證可觀察成果。可依對話語言翻譯標題與條文，但須保留各項原則的實質要求。
 
-主規範保存共通原則、主從優先序、細則讀取時機與索引；細則只含用途、範圍、待補規則等內容。目錄結構細則可直接包含實際選定樹狀圖。不要建立 PRD、日誌、handoff、README 或其他成果占位文件。
+準備 `main.content` 時以 `{{CORE_PRINCIPLES}}` 標記四項原則的位置，並在 `main.principles` 依 `think`、`simple`、`focused`、`verify` 分別提供含標題及條列規則的完整 Markdown 區塊；`prepare-plan.mjs` 驗證四個區塊後依序展開，不允許僅用一段「共通原則」取代。主規範保存共通原則、主從優先序、細則讀取時機與索引；細則只含用途、範圍、待補規則等內容。目錄結構細則可直接包含實際選定樹狀圖。不要建立 PRD、日誌、handoff、README 或其他成果占位文件。
 
 依 [清單格式](references/options.md) 將最新選擇交給 `prepare-plan.mjs`，再以 `scaffold.mjs` 預覽。暫存清單放在目標外，讓一般使用者直接檢視目錄與內容，而非操作內部資料。
 

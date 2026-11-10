@@ -10,7 +10,8 @@
 | --- | --- |
 | `main.name` | 根目錄唯一主規範 Markdown 檔名，不能含子目錄；通常 AGENTS.md 或 CLAUDE.md。 |
 | `main.description` | 使用者語言的主規範用途，單行非空白。 |
-| `main.content` | 已整理的主規範文字。有細則時必須含 `{{RULE_INDEX}}`；全部略過時移除不必要的空白表格。 |
+| `main.content` | 已整理的主規範文字，**必須恰有一個** `{{CORE_PRINCIPLES}}` 標記；有細則時必須含 `{{RULE_INDEX}}`，全部略過時移除不必要的空白表格。 |
+| `main.principles` | 四個必填 Markdown 區塊：`think`（先思考）、`simple`（保持簡單）、`focused`（精準修改）、`verify`（驗證成果）。每區塊須有標題及至少一項條列規則，依使用者語言撰寫；不可合併成單一摘要。 |
 | `rulesRoot` | 規範區的專案內相對位置，不以 `/` 結尾，例如 `.agent-rules` 或 `settings/rules`。 |
 | `docsRoot` | 文件區的專案內相對位置，例如 `docs` 或 `documents`。 |
 | `rules` | 只列使用者選定的細則，每項包含 `name`、`description`、`content`；全略過時為 `[]`。 |
@@ -22,10 +23,11 @@
 
 規範區與文件區都沒有選項時，只建立主規範，不為 roots 建立空殼。rules 與 directories 不互相強制啟用；名稱或路徑碰撞會回報錯誤。
 
-## 四個標記
+## 五個標記
 
 | 標記 | 展開結果 |
 | --- | --- |
+| `{{CORE_PRINCIPLES}}` | 依序展開 `main.principles` 的四個獨立核心原則區塊。 |
 | `{{RULE_INDEX}}` | 實際細則的 Markdown 表格資料列；欄位標題由 Agent 提供。 |
 | `{{MAIN_LINK}}` | 相對於目前細則位置的主規範路徑，處理改名、深層位置及 URL 編碼。 |
 | `{{DESCRIPTION}}` | 該份文件的用途原文。 |

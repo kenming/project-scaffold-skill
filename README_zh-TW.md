@@ -95,7 +95,7 @@ Project Scaffold 是供開發者與 Agent 協作時使用的軟體專案初始�
 
 ## 產出範圍
 
-- 一份主規範：AGENTS.md、CLAUDE.md 或自訂 Markdown 檔名。
+- 一份主規範：AGENTS.md、CLAUDE.md 或自訂 Markdown 檔名，完整保留「先思考再實作、保持簡單、精準修改、以可驗證成果驅動執行」四項獨立核心原則。
 - 選定的細部規範模板，包含用途、範圍及待補章節。
 - 選定的空文件目錄；選用目錄結構細則時，包含正確的結構描述。
 
@@ -116,3 +116,5 @@ Skill 不進行技術訪談、不代寫 PRD 或工作紀錄、不規定其格式
 ## 發布結構
 
 獨立 Skill 位於 [`skills/project-scaffold/`](skills/project-scaffold/)，TypeScript 原始碼、編譯腳本、模板與必要參考文件一併保存。
+
+主要變更依日期記錄於 [CHANGELOG.md](CHANGELOG.md)。

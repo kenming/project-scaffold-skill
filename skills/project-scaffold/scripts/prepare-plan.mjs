@@ -51,9 +51,24 @@ function tree(plan, descriptions) {
     };
     return ['./', ...visit('', '')].join('\n');
 }
+const corePrincipleKeys = ['think', 'simple', 'focused', 'verify'];
 export function preparePlan(target, input) {
     record(input, ['main', 'rulesRoot', 'docsRoot', 'rules', 'directories']);
-    record(input.main, ['name', 'description', 'content']);
+    record(input.main, ['name', 'description', 'content', 'principles']);
+    const mainFields = input.main;
+    const principleFields = mainFields.principles;
+    record(principleFields, corePrincipleKeys);
+    const corePrinciples = corePrincipleKeys.map(key => {
+        const section = text(principleFields[key], `main.principles.${key}`).trim();
+        if (!/^#{2,6} +\S[^\r\n]*/mu.test(section) || !/^- +\S[^\r\n]*/mu.test(section)) {
+            throw new Error(`main.principles.${key} must contain a heading and at least one rule bullet`);
+        }
+        return section;
+    });
+    const coreToken = '{{CORE_PRINCIPLES}}';
+    if (text(input.main.content, 'main.content').split(coreToken).length !== 2) {
+        throw new Error('main.content must contain exactly one {{CORE_PRINCIPLES}}');
+    }
     const main = {
         name: filename(input.main.name),
         description: description(input.main.description),
@@ -93,7 +108,7 @@ export function preparePlan(target, input) {
         const values = { RULE_INDEX: index, MAIN_LINK: link(mainLink), TREE: renderedTree, DESCRIPTION: purpose };
         return content.replace(/\{\{(RULE_INDEX|MAIN_LINK|TREE|DESCRIPTION)\}\}/gu, (_, key) => values[key]);
     };
-    plan.files[0].content = expand(main.content, main.name, main.description);
+    plan.files[0].content = expand(main.content.replace(coreToken, corePrinciples.join('\n\n')), main.name, main.description);
     for (const [index, rule] of rules.entries()) {
         const relativeMain = path.posix.relative(rulesRoot, main.name);
         plan.files[index + 1].content = expand(rule.content, relativeMain, rule.description);
