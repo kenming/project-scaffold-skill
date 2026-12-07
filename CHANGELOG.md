@@ -2,6 +2,11 @@
 
 記錄 Project Scaffold 對外可見的功能變更與重要問題修正，依日期排列，不以 Release 或版本號分類。內部開發過程另見開發儲存庫的工作日誌。
 
+## 2026-12-07
+
+### Added
+- 新增 MIT License，適用於公開發布的 Project Scaffold，並在可獨立安裝的 Skill 目錄保留授權文件。
+
 ## 2026-11-10
 
 ### Fixed

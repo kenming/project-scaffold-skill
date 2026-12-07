@@ -118,3 +118,7 @@ Skill 不進行技術訪談、不代寫 PRD 或工作紀錄、不規定其格式
 獨立 Skill 位於 [`skills/project-scaffold/`](skills/project-scaffold/)，TypeScript 原始碼、編譯腳本、模板與必要參考文件一併保存。
 
 主要變更依日期記錄於 [CHANGELOG.md](CHANGELOG.md)。
+
+## 授權
+
+Project Scaffold 採用 [MIT License](LICENSE)。

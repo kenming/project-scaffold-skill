@@ -118,3 +118,7 @@ File behavior has been tested on Windows. macOS, Linux and the quality of every 
 The self-contained Skill is in [`skills/project-scaffold/`](skills/project-scaffold/). Source TypeScript, compiled scripts, templates and supporting references are kept together.
 
 See the [Changelog](CHANGELOG.md) for changes recorded by date.
+
+## License
+
+Project Scaffold is available under the [MIT License](LICENSE).
